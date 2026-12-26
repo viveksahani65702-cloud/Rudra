@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ig-red">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rudra • Official Portfolio & Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ============================
+       THEMES & DESIGN TOKENS
+    ============================ */
+    :root, [data-theme="ig-red"] {
+      --bg-main: #0c080b;
+      --bg-grad-1: rgba(225, 48, 108, 0.38);
+      --bg-grad-2: rgba(253, 29, 29, 0.28);
+      --bg-grad-3: rgba(131, 58, 180, 0.32);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --accent: #ff2e63;
+      --accent-2: #ff9a00;
+      --accent-grad: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.74);
+      --glow: 0 0 28px rgba(255, 46, 99, 0.38);
+    }
+
+    [data-theme="obsidian"] {
+      --bg-main: #040406;
+      --bg-grad-1: rgba(255, 255, 255, 0.09);
+      --bg-grad-2: rgba(120, 120, 140, 0.09);
+      --bg-grad-3: rgba(60, 60, 80, 0.16);
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --accent: #f3f4f6;
+      --accent-2: #9ca3af;
+      --accent-grad: linear-gradient(135deg, #ffffff, #9ca3af, #374151);
+      --text-main: #f9fafb;
+      --text-muted: rgba(249, 250, 251, 0.68);
+      --glow: 0 0 24px rgba(255, 255, 255, 0.22);
+    }
+
+    [data-theme="cyber-rgb"] {
+      --bg-main: #050814;
+      --bg-grad-1: rgba(0, 242, 254, 0.32);
+      --bg-grad-2: rgba(168, 85, 247, 0.32);
+      --bg-grad-3: rgba(236, 72, 153, 0.28);
+      --card-bg: rgba(15, 23, 42, 0.58);
+      --card-border: rgba(0, 242, 254, 0.30);
+      --accent: #00f2fe;
+      --accent-2: #a855f7;
+      --accent-grad: linear-gradient(135deg, #00f2fe, #4facfe, #a855f7, #ec4899);
+      --text-main: #f8fafc;
+      --text-muted: rgba(226, 232, 240, 0.80);
+      --glow: 0 0 32px rgba(0, 242, 254, 0.38);
+    }
+
+    [data-theme="emerald-gold"] {
+      --bg-main: #04100d;
+      --bg-grad-1: rgba(16, 185, 129, 0.32);
+      --bg-grad-2: rgba(245, 158, 11, 0.26);
+      --bg-grad-3: rgba(5, 150, 105, 0.24);
+      --card-bg: rgba(6, 78, 59, 0.28);
+      --card-border: rgba(52, 211, 153, 0.25);
+      --accent: #10b981;
+      --accent-2: #fbbf24;
+      --accent-grad: linear-gradient(135deg, #10b981, #fbbf24, #059669);
+      --text-main: #ecfdf5;
+      --text-muted: rgba(209, 250, 229, 0.78);
+      --glow: 0 0 30px rgba(16, 185, 129, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    /* Ambient animated background */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, var(--bg-grad-1), transparent 45%),
+        radial-gradient(circle at 88% 22%, var(--bg-grad-2), transparent 45%),
+        radial-gradient(circle at 50% 88%, var(--bg-grad-3), transparent 52%);
+      filter: blur(42px);
+      animation: pulseBg 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.08) translate(1%, -2%); }
+    }
+
+    /* Subtle floating eagle silhouette */
+    .eagle-bg {
+      position: fixed;
+      top: 10%;
+      right: -25px;
+      width: 230px;
+      height: auto;
+      opacity: 0.065;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatEagle 14s ease-in-out infinite;
+    }
+
+    @keyframes floatEagle {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(-3deg); }
+      50% { transform: translateY(-18px) translateX(-14px) rotate(2deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 120px;
+    }
+
+    /* Glass Card */
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.80rem;
+      font-weight: 500;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+
+    .btn-primary-pill {
+      background: var(--accent-grad);
+      color: #fff;
+      border: none;
+      box-shadow: var(--glow);
+    }
+
+    /* Theme switcher */
+    .theme-switcher {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-dot.active {
+      transform: scale(1.18);
+      border-color: #fff;
+    }
+
+    .theme-dot[data-set="ig-red"] { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+    .theme-dot[data-set="obsidian"] { background: linear-gradient(135deg, #f3f4f6, #4b5563, #111827); }
+    .theme-dot[data-set="cyber-rgb"] { background: linear-gradient(135deg, #00f2fe, #a855f7, #ec4899); }
+    .theme-dot[data-set="emerald-gold"] { background: linear-gradient(135deg, #10b981, #fbbf24); }
+
+    /* Hero / Profile Card */
+    .hero {
+      padding: 30px 20px 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .profile-ring {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 14px;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      box-shadow: var(--glow);
+      position: relative;
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(255, 46, 99, 0.28); }
+      50% { box-shadow: 0 0 38px rgba(0, 242, 254, 0.45); }
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg-main);
+      background: #1a1a2e;
+      display: block;
+    }
+
+    .avatar-upload-btn {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-main);
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 6vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .hero .tagline {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 18px;
+      min-height: 24px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+
+    /* Social Buttons */
+    .social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-social {
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ig {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      box-shadow: 0 6px 20px rgba(253, 29, 29, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--card-border);
+    }
+
+    .btn-social:hover, .btn-social:active {
+      transform: translateY(-2px);
+      box-shadow: var(--glow);
+    }
+
+    /* Quick stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .stat-item span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       PROMINENT ADD PHOTO STUDIO BOX
+    ======================================== */
+    .add-studio {
+      padding: 20px;
+      margin: 22px 0;
+      border: 1px dashed var(--accent);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    }
+
+    .add-studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .add-studio-head h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .add-studio-head p {
+      font-size: 0.80rem;
+      color: var(--text-muted);
+    }
+
+    .add-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .add-controls {
+        grid-template-columns: 1.4fr 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .studio-input, .studio-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .studio-select option {
+      background: #111827;
+      color: #fff;
+    }
+
+    .studio-input:focus, .studio-select:focus {
+      border-color: var(--accent);
+    }
+
+    .upload-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--glow);
+      white-space: nowrap;
+      border: none;
+    }
+
+    .upload-tip {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery Header & Filters */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 14px;
+    }
+
+    .section-head h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--glow);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glow);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover img { transform: scale(1.04); }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      text-transform: capitalize;
+    }
+
+    .del-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.85);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-meta {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    .photo-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .like-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .like-btn.liked {
+      color: #ff2e63;
+      transform: scale(1.12);
+    }
+
+    /* Floating Music Player */
+    .music-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 26px);
+      max-width: 520px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .disc {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .disc.spinning { animation: spin 4s linear infinite; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-text { min-width: 0; }
+    .music-text strong {
+      display: block;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .music-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--glow);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #111827;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Floating Eagle Silhouette SVG -->
+  <svg class="eagle-bg" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M21 6.5c-2.5 0-5.2 1.1-7.2 2.8-1.1.9-2.2 1-3.3.3-1.4-.9-2.9-2.2-5-2.6 1.2 1.3 2.1 2.7 2.4 4.1-2-.2-3.8.5-5.4 1.9 2.3.2 4.3 1.2 5.7 3 .8 1 .7 2.4-.2 3.5 1.8-.4 3.4-1.4 4.6-2.9 1.1-1.3 2.2-1.8 3.6-1.5 1.3.3 2.6.9 3.8 1.9-.6-1.8-.5-3.6.3-5.2 1-2 1.7-3.6.7-5.3z"/>
+  </svg>
+
+  <div class="container">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <div class="badge-pill glass">
+        <span class="dot-live"></span>
+        <span>Views: <strong id="visitorCount">1,024</strong></span>
+      </div>
+
+      <div class="top-actions">
+        <div class="theme-switcher" title="Switch Theme">
+          <button class="theme-dot active" data-set="ig-red" aria-label="IG Red Theme"></button>
+          <button class="theme-dot" data-set="obsidian" aria-label="Obsidian Black Theme"></button>
+          <button class="theme-dot" data-set="cyber-rgb" aria-label="Cyber RGB Theme"></button>
+          <button class="theme-dot" data-set="emerald-gold" aria-label="Emerald Gold Theme"></button>
+        </div>
+        <button class="icon-btn" id="shareBtn">Share</button>
+      </div>
+    </div>
+
+    <!-- Hero Profile Card -->
+    <section class="hero glass">
+      <div class="profile-ring">
+        <img id="profileImg" class="profile-img" src="" alt="Rudra Profile Photo" />
+        <label class="avatar-upload-btn" title="Change Profile Photo">
+          +
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <h1 id="displayName">Rudra</h1>
+      <div class="verified-tag">Official Portfolio • Live</div>
+      <p class="tagline"><span id="typeText"></span><span class="cursor"></span></p>
+
+      <div class="social-grid" id="socialLinks"></div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <strong id="statPhotos">0</strong>
+          <span>Photos</span>
+        </div>
+        <div class="stat-item">
+          <strong id="statLikes">0</strong>
+          <span>Total Likes</span>
+        </div>
+        <div class="stat-item">
+          <strong>4</strong>
+          <span>Themes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prominent Add Photo Studio Box -->
+    <section class="add-studio glass" id="addPhotoStudio">
+      <div class="add-studio-head">
+        <div>
+          <h3>+ Add Your Photo to Gallery</h3>
+          <p>नाम लिखो, कैटेगरी चुनो और सीधे फोन से फोटो जोड़ो — यह आपके ब्राउज़र में सेव भी रहेगी।</p>
+        </div>
+      </div>
+
+      <div class="add-controls">
+        <input type="text" id="newPhotoTitle" class="studio-input" placeholder="फोटो का नाम (जैसे: My Cool Look)" />
+        <select id="newPhotoCategory" class="studio-select">
+          <option value="portraits">Portraits</option>
+          <option value="aesthetic">Aesthetic</option>
+          <option value="moments">Moments</option>
+        </select>
+        <label class="upload-action-btn">
+          + Choose Photo
+          <input type="file" id="galleryUploadInput" accept="image/*" multiple hidden />
+        </label>
+      </div>
+      <p class="upload-tip">Note: फोन से जोड़ी गई फोटो तुम्हारे डिवाइस पर तुरंत सेव (localStorage) हो जाती है। सभी विज़िटर्स को दिखाने के लिए फोटो GitHub पर अपलोड करके उसका नाम नीचे <code>GALLERY_DATA</code> में जोड़ें।</p>
+    </section>
+
+    <!-- Gallery Section -->
+    <div class="section-head">
+      <h2>Photo Gallery</h2>
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="portraits">Portraits</button>
+        <button class="filter-btn" data-filter="aesthetic">Aesthetic</button>
+        <button class="filter-btn" data-filter="moments">Moments</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <footer>
+      <p>© <span id="yearNow"></span> Rudra • Crafted with Glassmorphism & Style</p>
+    </footer>
+  </div>
+
+  <!-- Floating Music Player -->
+  <div class="music-bar glass">
+    <div class="music-info">
+      <div class="disc" id="musicDisc">♪</div>
+      <div class="music-text">
+        <strong id="musicTitle">Rudra Chill Vibe</strong>
+        <span id="musicStatus">Tap play to start audio</span>
+      </div>
+    </div>
+    <button class="play-btn" id="playMusicBtn" aria-label="Play or Pause Music">▶</button>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="Full view" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    /* =================================================================
+       TOP-LEVEL CONFIG (आप यहाँ आसानी से अपना नाम, लिंक और फोटो बदल सकते हैं)
+    ================================================================= */
+    const SITE_CONFIG = {
+      name: "Rudra",
+      typingLines: [
+        "Creator • Tech & Style",
+        "Living the moment",
+        "Welcome to my official space"
+      ],
+      defaultTheme: "ig-red", // "ig-red", "obsidian", "cyber-rgb", or "emerald-gold"
+
+      // अपनी प्रोफाइल फोटो का लिंक यहाँ डालें (या GitHub में फोटो अपलोड करके उसका नाम लिखें)
+      PROFILE_IMG_URL: "https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=400&q=80",
+
+      // Instagram और अन्य सोशल लिंक
+      SOCIAL_LINKS: [
+        {
+          label: "Instagram (@hex_boy_0x)",
+          url: "https://www.instagram.com/hex_boy_0x/",
+          style: "btn-ig"
+        },
+        {
+          label: "Follow Backup ID",
+          url: "https://www.instagram.com/hex_boy_0x/",
+          style: "btn-secondary"
+        }
+      ],
+
+      // अपनी गैलरी की स्थायी (Permanent) फोटो यहाँ जोड़ें
+      GALLERY_DATA: [
+        {
+          id: "p1",
+          title: "Signature Look",
+          category: "portraits",
+          url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+          likes: 24
+        },
+        {
+          id: "p2",
+          title: "Night Aesthetics",
+          category: "aesthetic",
+          url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80",
+          likes: 18
+        },
+        {
+          id: "p3",
+          title: "Golden Hour",
+          category: "moments",
+          url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+          likes: 31
+        },
+        {
+          id: "p4",
+          title: "Urban Vibes",
+          category: "aesthetic",
+          url: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80",
+          likes: 15
+        }
+      ],
+
+      // optional MP3 URL
+      MUSIC_URL: "",
+      MUSIC_TITLE: "Rudra Chill Vibe"
+    };
+
+    /* =================================================================
+       APP LOGIC
+    ================================================================= */
+    const state = {
+      filter: "all",
+      likesMap: JSON.parse(localStorage.getItem("rudra_likes_v2") || "{}"),
+      localPhotos: JSON.parse(localStorage.getItem("rudra_local_photos_v2") || "[]"),
+      isPlaying: false
+    };
+
+    // Init Profile
+    document.getElementById("displayName").textContent = SITE_CONFIG.name;
+    document.getElementById("profileImg").src = localStorage.getItem("rudra_avatar_v2") || SITE_CONFIG.PROFILE_IMG_URL;
+    document.getElementById("musicTitle").textContent = SITE_CONFIG.MUSIC_TITLE;
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // Typing Animation
+    let lineIdx = 0, charIdx = 0, deleting = false;
+    const typeEl = document.getElementById("typeText");
+    function typeLoop() {
+      const current = SITE_CONFIG.typingLines[lineIdx];
+      if (!deleting) {
+        typeEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1600);
+          return;
+        }
+      } else {
+        typeEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          lineIdx = (lineIdx + 1) % SITE_CONFIG.typingLines.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 45 : 85);
+    }
+    typeLoop();
+
+    // Visitor counter (local)
+    let visits = parseInt(localStorage.getItem("rudra_visits_v2") || "1024", 10) + 1;
+    localStorage.setItem("rudra_visits_v2", visits);
+    document.getElementById("visitorCount").textContent = visits.toLocaleString();
+
+    // Render Social Links
+    const socialContainer = document.getElementById("socialLinks");
+    SITE_CONFIG.SOCIAL_LINKS.forEach(item => {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = `btn-social ${item.style}`;
+      a.textContent = item.label;
+      socialContainer.appendChild(a);
+    });
+
+    // Theme Switcher
+    const savedTheme = localStorage.getItem("rudra_theme_v2") || SITE_CONFIG.defaultTheme;
+    applyTheme(savedTheme);
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("rudra_theme_v2", theme);
+      document.querySelectorAll(".theme-dot").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.set === theme);
+      });
+    }
+
+    document.querySelectorAll(".theme-dot").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.set));
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    // Share Button
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: SITE_CONFIG.name, url: window.location.href });
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Website link copied!");
+        }
+      } catch (e) {
+        showToast("Share ready!");
+      }
+    });
+
+    // Avatar local upload preview + save
+    document.getElementById("avatarInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("profileImg").src = reader.result;
+        try { localStorage.setItem("rudra_avatar_v2", reader.result); } catch (_) {}
+        showToast("Profile photo updated!");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Gallery Render
+    function getAllPhotos() {
+      return [...state.localPhotos, ...SITE_CONFIG.GALLERY_DATA];
+    }
+
+    function saveLocalPhotos() {
+      try {
+        localStorage.setItem("rudra_local_photos_v2", JSON.stringify(state.localPhotos));
+      } catch (_) {
+        showToast("Storage full! Photo shown for now.");
+      }
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      const all = getAllPhotos();
+      const filtered = state.filter === "all"
+        ? all
+        : all.filter(p => p.category === state.filter);
+
+      grid.innerHTML = "";
+      let totalLikes = 0;
+
+      all.forEach(p => {
+        const liked = Boolean(state.likesMap[p.id]);
+        totalLikes += p.likes + (liked ? 1 : 0);
+      });
+
+      document.getElementById("statPhotos").textContent = all.length;
+      document.getElementById("statLikes").textContent = totalLikes;
+
+      filtered.forEach(p => {
+        const liked = Boolean(state.likesMap[p.id]);
+        const count = p.likes + (liked ? 1 : 0);
+        const isLocal = String(p.id).startsWith("local_");
+
+        const card = document.createElement("div");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <img src="${p.url}" alt="${p.title}" loading="lazy" />
+          <span class="photo-badge">${p.category}</span>
+          ${isLocal ? `<button class="del-btn" title="Delete photo">×</button>` : ""}
+          <div class="photo-meta">
+            <span class="photo-title">${p.title}</span>
+            <button class="like-btn ${liked ? "liked" : ""}" data-id="${p.id}">
+              ${liked ? "♥" : "♡"} <span>${count}</span>
+            </button>
+          </div>
+        `;
+
+        card.querySelector("img").addEventListener("click", () => openLightbox(p.url, p.title));
+        card.querySelector(".like-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.likesMap[p.id] = !state.likesMap[p.id];
+          localStorage.setItem("rudra_likes_v2", JSON.stringify(state.likesMap));
+          renderGallery();
+        });
+
+        if (isLocal) {
+          card.querySelector(".del-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.localPhotos = state.localPhotos.filter(item => item.id !== p.id);
+            saveLocalPhotos();
+            renderGallery();
+            showToast("Photo removed");
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    // Local Gallery Upload with Custom Title & Category
+    document.getElementById("galleryUploadInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files);
+      const customTitle = document.getElementById("newPhotoTitle").value.trim();
+      const customCat = document.getElementById("newPhotoCategory").value;
+
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const title = customTitle || file.name.replace(/\.[^/.]+$/, "").slice(0, 20) || "My Photo";
+          state.localPhotos.unshift({
+            id: "local_" + Date.now() + "_" + idx,
+            title,
+            category: customCat,
+            url: reader.result,
+            likes: 1
+          });
+          saveLocalPhotos();
+          renderGallery();
+          showToast("Photo added & saved!");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("newPhotoTitle").value = "";
+      e.target.value = "";
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    function openLightbox(url, caption) {
+      document.getElementById("lightboxImg").src = url;
+      document.getElementById("lightboxCaption").textContent = caption;
+      lightbox.classList.add("open");
+    }
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // Music Player
+    let audioEl = null;
+    let audioCtx = null;
+    let oscNode = null;
+    let gainNode = null;
+
+    if (SITE_CONFIG.MUSIC_URL) {
+      audioEl = new Audio(SITE_CONFIG.MUSIC_URL);
+      audioEl.loop = true;
+    }
+
+    document.getElementById("playMusicBtn").addEventListener("click", () => {
+      const btn = document.getElementById("playMusicBtn");
+      const disc = document.getElementById("musicDisc");
+      const status = document.getElementById("musicStatus");
+
+      if (!state.isPlaying) {
+        if (audioEl) {
+          audioEl.play().catch(() => {});
+        } else {
+          try {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            oscNode = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscNode.type = "sine";
+            oscNode.frequency.setValueAtTime(220, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime);
+            oscNode.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscNode.start();
+          } catch (_) {}
+        }
+        state.isPlaying = true;
+        btn.textContent = "❚❚";
+        disc.classList.add("spinning");
+        status.textContent = "Now playing...";
+      } else {
+        if (audioEl) {
+          audioEl.pause();
+        } else if (oscNode) {
+          try { oscNode.stop(); oscNode.disconnect(); } catch (_) {}
+          oscNode = null;
+        }
+        state.isPlaying = false;
+        btn.textContent = "▶";
+        disc.classList.remove("spinning");
+        status.textContent = "Paused";
+      }
+    });
+
+    // Initial render
+    renderGallery();
+  </script>
+</body>
+</html>
